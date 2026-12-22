@@ -33,10 +33,10 @@ export default function GroupPeaks({ tag }: { tag?: string }) {
         >
           <span className="font-semibold">{group.name}</span>
           <span>
-            {t("in")} {formatBps(group.in?.bps)}
+            {t("out")} {formatBps(group.out?.bps)}
           </span>
           <span>
-            {t("out")} {formatBps(group.out?.bps)}
+            {t("in")} {formatBps(group.in?.bps)}
           </span>
           {group.suspect && <span className="text-amber-600 dark:text-amber-400">*</span>}
         </div>

@@ -142,12 +142,12 @@
     "NetworkCharts": "網路圖表"
   },
   "History": {
-    "inbound": "入頻寬",
-    "outbound": "出頻寬",
+    "inbound": "下行頻寬",
+    "outbound": "上行頻寬",
     "memory": "記憶體",
     "connections": "連線數",
-    "in": "入",
-    "out": "出",
+    "in": "下行",
+    "out": "上行",
     "avg": "平均",
     "max": "最高",
     "peak": "峰值",
