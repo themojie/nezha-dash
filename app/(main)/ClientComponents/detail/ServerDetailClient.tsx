@@ -9,6 +9,7 @@ import { useServerData } from "@/app/context/server-data-context"
 import { BackIcon } from "@/components/Icon"
 import { ServerDetailLoading } from "@/components/loading/ServerDetailLoading"
 import ServerFlag from "@/components/ServerFlag"
+import { ServerName } from "@/components/ServerName"
 import { Badge } from "@/components/ui/badge"
 import { Card, CardContent } from "@/components/ui/card"
 import {
@@ -106,7 +107,7 @@ export default function ServerDetailClient({ server_id }: { server_id: number })
         className="flex flex-none cursor-pointer items-center gap-0.5 break-all font-semibold text-xl leading-none tracking-tight transition-opacity duration-300 hover:opacity-50"
       >
         <BackIcon />
-        {name}
+        <ServerName name={name} />
       </div>
       <section className="mt-3 flex flex-wrap gap-2">
         <Card className="border-none bg-transparent shadow-none ring-0">

@@ -6,6 +6,7 @@ import useSWR from "swr"
 import { NetworkChart } from "@/app/(main)/ClientComponents/detail/NetworkChart"
 import { useServerData } from "@/app/context/server-data-context"
 import { Loader } from "@/components/loading/Loader"
+import { ServerName } from "@/components/ServerName"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Label } from "@/components/ui/label"
@@ -150,7 +151,9 @@ export function AggregatedNetworkCharts() {
                     htmlFor={`server-${server.id}`}
                     className="flex cursor-pointer items-center justify-between space-x-3 rounded-sm border bg-background p-3 transition-colors hover:bg-muted/50"
                   >
-                    <span className="flex-1 font-medium text-sm leading-none">{server.name}</span>
+                    <span className="flex-1 font-medium text-sm leading-none">
+                      <ServerName name={server.name} />
+                    </span>
                     <Switch
                       id={`server-${server.id}`}
                       checked={selectedServers.includes(server.id)}
@@ -174,7 +177,9 @@ export function AggregatedNetworkCharts() {
                     className="flex cursor-pointer items-center space-x-3 rounded-sm border bg-background p-3 transition-colors hover:bg-muted/50"
                   >
                     <RadioGroupItem value={server.id.toString()} id={`server-radio-${server.id}`} />
-                    <span className="flex-1 font-medium text-sm leading-none">{server.name}</span>
+                    <span className="flex-1 font-medium text-sm leading-none">
+                      <ServerName name={server.name} />
+                    </span>
                   </Label>
                 ))}
               </RadioGroup>
@@ -222,7 +227,9 @@ function ServerNetworkChart({ serverId, serverName }: { serverId: number; server
     return (
       <Card>
         <CardHeader>
-          <CardTitle className="text-md">{serverName}</CardTitle>
+          <CardTitle className="text-md">
+            <ServerName name={serverName} />
+          </CardTitle>
           <CardDescription className="text-destructive text-xs">
             Error loading network data
           </CardDescription>
@@ -240,7 +247,9 @@ function ServerNetworkChart({ serverId, serverName }: { serverId: number; server
     return (
       <Card>
         <CardHeader>
-          <CardTitle className="-mt-2 text-md">{serverName}</CardTitle>
+          <CardTitle className="-mt-2 text-md">
+            <ServerName name={serverName} />
+          </CardTitle>
         </CardHeader>
         <CardContent className="flex h-[333px] flex-col items-center justify-center p-8">
           <div className="flex items-center justify-center">
@@ -273,7 +282,9 @@ function ServerNetworkChart({ serverId, serverName }: { serverId: number; server
     return (
       <Card>
         <CardHeader>
-          <CardTitle className="text-md">{serverName}</CardTitle>
+          <CardTitle className="text-md">
+            <ServerName name={serverName} />
+          </CardTitle>
           <CardDescription className="text-xs">No monitoring data available</CardDescription>
         </CardHeader>
         <CardContent className="p-8">

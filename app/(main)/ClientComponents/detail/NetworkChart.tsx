@@ -6,6 +6,7 @@ import { useCallback, useMemo } from "react"
 import { Area, CartesianGrid, ComposedChart, Line, XAxis, YAxis } from "recharts"
 import useSWR from "swr"
 import NetworkChartLoading from "@/components/loading/NetworkChartLoading"
+import { ServerName } from "@/components/ServerName"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import {
   type ChartConfig,
@@ -326,7 +327,7 @@ export const NetworkChart = React.memo(function NetworkChart({
       <CardHeader className="flex flex-col items-stretch space-y-0 overflow-hidden rounded-t-lg p-0 sm:flex-row">
         <div className="flex flex-none flex-col justify-center gap-1 border-b px-6 py-4">
           <CardTitle className="flex flex-none items-center gap-0.5 text-md">
-            {serverName}
+            <ServerName name={serverName} />
           </CardTitle>
           <div className="flex items-center justify-between">
             <CardDescription className="mr-2 text-xs">

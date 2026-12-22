@@ -1,6 +1,7 @@
 import Link from "next/link"
 import { useTranslations } from "next-intl"
 import ServerFlag from "@/components/ServerFlag"
+import { ServerCardName } from "@/components/ServerName"
 import ServerUsageBar from "@/components/ServerUsageBar"
 import { Card } from "@/components/ui/card"
 import type { NezhaAPISafe } from "@/lib/drivers/types"
@@ -41,16 +42,7 @@ export default function ServerCardInline({ serverInfo }: { serverInfo: NezhaAPIS
           >
             {showFlag ? <ServerFlag country_code={country_code} /> : null}
           </div>
-          <div className="relative w-28">
-            <p
-              className={cn(
-                "break-normal font-bold tracking-tight",
-                showFlag ? "text-xs" : "text-sm",
-              )}
-            >
-              {name}
-            </p>
-          </div>
+          <ServerCardName name={name} showFlag={showFlag} stacked="always" className="w-28" />
         </section>
         <Separator orientation="vertical" className="mx-0 ml-2 h-8" />
         <div className="flex flex-col gap-2">
@@ -139,16 +131,7 @@ export default function ServerCardInline({ serverInfo }: { serverInfo: NezhaAPIS
           >
             {showFlag ? <ServerFlag country_code={country_code} /> : null}
           </div>
-          <div className="relative w-28">
-            <p
-              className={cn(
-                "break-normal font-bold tracking-tight",
-                showFlag ? "text-xs" : "text-sm",
-              )}
-            >
-              {name}
-            </p>
-          </div>
+          <ServerCardName name={name} showFlag={showFlag} stacked="always" className="w-28" />
         </section>
       </Card>
     </Link>

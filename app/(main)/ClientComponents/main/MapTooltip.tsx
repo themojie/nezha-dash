@@ -4,6 +4,7 @@ import Link from "next/link"
 import { useTranslations } from "next-intl"
 import { memo } from "react"
 import { useTooltip } from "@/app/context/tooltip-context"
+import { ServerName } from "@/components/ServerName"
 
 const MapTooltip = memo(function MapTooltip() {
   const { tooltipData } = useTooltip()
@@ -59,7 +60,9 @@ const MapTooltip = memo(function MapTooltip() {
                 server.status ? "bg-green-500" : "bg-red-500"
               }`}
             />
-            <span className="text-xs">{server.name}</span>
+            <span className="text-xs">
+              <ServerName name={server.name} />
+            </span>
           </Link>
         ))}
       </div>

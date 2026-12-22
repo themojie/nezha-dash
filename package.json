@@ -12,6 +12,7 @@
     "check": "biome check",
     "check:fix": "biome check --fix --unsafe",
     "test:release": "node --test scripts/release-policy.test.cjs scripts/build-info.test.cjs scripts/publish-release.test.cjs",
+    "test:unit": "node --test tests/server-name.test.cjs",
     "test:security": "node --test tests/dependency-security.test.cjs",
     "build": "next build --webpack && cp -r .next/static .next/standalone/.next/ && cp -r public .next/standalone/"
   },

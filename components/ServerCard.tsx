@@ -1,6 +1,7 @@
 import Link from "next/link"
 import { useTranslations } from "next-intl"
 import ServerFlag from "@/components/ServerFlag"
+import { ServerCardName } from "@/components/ServerName"
 import ServerUsageBar from "@/components/ServerUsageBar"
 import { Badge } from "@/components/ui/badge"
 import { Card } from "@/components/ui/card"
@@ -48,16 +49,11 @@ export default function ServerCard({ serverInfo }: { serverInfo: NezhaAPISafe })
           >
             {showFlag ? <ServerFlag country_code={country_code} /> : null}
           </div>
-          <div className="relative">
-            <p
-              className={cn(
-                "break-normal font-bold tracking-tight",
-                showFlag ? "text-xs" : "text-sm",
-              )}
-            >
-              {name}
-            </p>
-          </div>
+          <ServerCardName
+            name={name}
+            showFlag={showFlag}
+            stacked={fixedTopServerName ? "never" : "lg"}
+          />
         </section>
         <div className="flex flex-col gap-2">
           <section
@@ -156,16 +152,11 @@ export default function ServerCard({ serverInfo }: { serverInfo: NezhaAPISafe })
           >
             {showFlag ? <ServerFlag country_code={country_code} /> : null}
           </div>
-          <div className="relative">
-            <p
-              className={cn(
-                "break-normal font-bold tracking-tight",
-                showFlag ? "text-xs" : "text-sm",
-              )}
-            >
-              {name}
-            </p>
-          </div>
+          <ServerCardName
+            name={name}
+            showFlag={showFlag}
+            stacked={fixedTopServerName ? "never" : "lg"}
+          />
         </section>
       </Card>
     </Link>

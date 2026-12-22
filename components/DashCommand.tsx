@@ -7,6 +7,7 @@ import { useTheme } from "next-themes"
 import { useEffect, useState } from "react"
 import { useCommand } from "@/app/context/command-context"
 import { useServerData } from "@/app/context/server-data-context"
+import { ServerName } from "@/components/ServerName"
 import {
   CommandDialog,
   CommandEmpty,
@@ -18,6 +19,7 @@ import {
 } from "@/components/ui/command"
 import { setUserLocale } from "@/i18n/locale"
 import { localeItems } from "@/i18n-metadata"
+import { parseServerName } from "@/lib/server-name"
 
 export function DashCommand() {
   const [search, setSearch] = useState("")
@@ -102,6 +104,7 @@ export function DashCommand() {
             <CommandItem
               key={server.id}
               value={server.name}
+              keywords={parseServerName(server.name).tags}
               onSelect={() => {
                 router.push(`/server/${server.id}`)
                 closeCommand()
@@ -112,7 +115,9 @@ export function DashCommand() {
               ) : (
                 <span className="h-2 w-2 shrink-0 self-center rounded-full bg-red-500" />
               )}
-              <span>{server.name}</span>
+              <span>
+                <ServerName name={server.name} />
+              </span>
             </CommandItem>
           ))}
         </CommandGroup>
