@@ -5,7 +5,9 @@ import { NetworkChartClient } from "@/app/(main)/ClientComponents/detail/Network
 import ServerDetailChartClient from "@/app/(main)/ClientComponents/detail/ServerDetailChartClient"
 import ServerDetailClient from "@/app/(main)/ClientComponents/detail/ServerDetailClient"
 import ServerDetailSummary from "@/app/(main)/ClientComponents/detail/ServerDetailSummary"
+import ServerHistoryClient from "@/app/(main)/ClientComponents/detail/ServerHistoryClient"
 import ServerIPInfo from "@/app/(main)/ClientComponents/detail/ServerIPInfo"
+import { useHistoryEnabled } from "@/app/context/history-context"
 import TabSwitch from "@/components/TabSwitch"
 import { Separator } from "@/components/ui/separator"
 import getEnv from "@/lib/env-entry"
@@ -14,7 +16,7 @@ type PageProps = {
   params: Promise<{ id: string }>
 }
 
-type TabType = "Detail" | "Network"
+type TabType = "Detail" | "Network" | "History"
 
 export default function Page({ params }: PageProps) {
   const { id } = use(params)
@@ -26,7 +28,8 @@ export default function Page({ params }: PageProps) {
   const disableNetworkTab = isKomariMode || isMyNodeQueryMode
 
   // Always show both tabs, but disable Network tab in Komari mode
-  const tabs: TabType[] = ["Detail", "Network"]
+  const historyEnabled = useHistoryEnabled()
+  const tabs: TabType[] = historyEnabled ? ["Detail", "Network", "History"] : ["Detail", "Network"]
   const disabledTabs: TabType[] = disableNetworkTab ? ["Network"] : []
   const [currentTab, setCurrentTab] = useState<TabType>(tabs[0])
 
@@ -56,6 +59,7 @@ export default function Page({ params }: PageProps) {
         <NetworkChartClient server_id={serverId} show={currentTab === "Network"} />
       </>
     ),
+    History: <ServerHistoryClient server_id={serverId} />,
   }
 
   return (

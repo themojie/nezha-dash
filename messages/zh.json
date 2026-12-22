@@ -25,7 +25,11 @@
   "TabSwitch": {
     "Detail": "详情",
     "Network": "网络",
-    "disabled_tooltip": "此功能在当前模式下不可用"
+    "disabled_tooltip": "此功能在当前模式下不可用",
+    "History": "历史",
+    "24h": "24 小时",
+    "7d": "7 天",
+    "30d": "30 天"
   },
   "SignIn": {
     "SignInMessage": "请输入密码",
@@ -136,5 +140,24 @@
     "ToggleSystemMode": "切换系统模式",
     "Home": "首页",
     "NetworkCharts": "网络图表"
+  },
+  "History": {
+    "inbound": "入带宽",
+    "outbound": "出带宽",
+    "memory": "内存",
+    "connections": "连接数",
+    "in": "入",
+    "out": "出",
+    "avg": "平均",
+    "max": "最高",
+    "peak": "峰值",
+    "traffic": "流量",
+    "online": "在线率",
+    "legend": "深线是平均，浅线是最高",
+    "replaced": "换机",
+    "suspect": "部分时段用的是旧探针，物理机的带宽可能重复计，数值偏高",
+    "empty": "还没有历史数据",
+    "error": "历史服务暂时取不到数据",
+    "peak_24h": "24 小时峰值"
   }
 }

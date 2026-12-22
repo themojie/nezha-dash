@@ -25,7 +25,11 @@
   "TabSwitch": {
     "Detail": "Detail",
     "Network": "Network",
-    "disabled_tooltip": "This feature is not available in current mode"
+    "disabled_tooltip": "This feature is not available in current mode",
+    "History": "History",
+    "24h": "24 hours",
+    "7d": "7 days",
+    "30d": "30 days"
   },
   "SignIn": {
     "SignInMessage": "Please enter the password",
@@ -136,5 +140,24 @@
     "ToggleSystemMode": "Toggle System Mode",
     "Home": "Home",
     "NetworkCharts": "Network Charts"
+  },
+  "History": {
+    "inbound": "Inbound",
+    "outbound": "Outbound",
+    "memory": "Memory",
+    "connections": "Connections",
+    "in": "In",
+    "out": "Out",
+    "avg": "Avg",
+    "max": "Max",
+    "peak": "Peak",
+    "traffic": "Traffic",
+    "online": "Uptime",
+    "legend": "Dark line: average, light line: maximum",
+    "replaced": "Replaced",
+    "suspect": "Older agents may double-count bandwidth on bare-metal hosts, so values can read high",
+    "empty": "No history yet",
+    "error": "History is unavailable right now",
+    "peak_24h": "24h peak"
   }
 }

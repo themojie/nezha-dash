@@ -25,7 +25,11 @@
   "TabSwitch": {
     "Detail": "詳細",
     "Network": "網路",
-    "disabled_tooltip": "此功能在目前模式下無法使用"
+    "disabled_tooltip": "此功能在目前模式下無法使用",
+    "History": "歷史",
+    "24h": "24 小時",
+    "7d": "7 天",
+    "30d": "30 天"
   },
   "SignIn": {
     "SignInMessage": "請輸入密碼",
@@ -136,5 +140,24 @@
     "ToggleSystemMode": "切換系統模式",
     "Home": "首頁",
     "NetworkCharts": "網路圖表"
+  },
+  "History": {
+    "inbound": "入頻寬",
+    "outbound": "出頻寬",
+    "memory": "記憶體",
+    "connections": "連線數",
+    "in": "入",
+    "out": "出",
+    "avg": "平均",
+    "max": "最高",
+    "peak": "峰值",
+    "traffic": "流量",
+    "online": "在線率",
+    "legend": "深線是平均，淺線是最高",
+    "replaced": "換機",
+    "suspect": "部分時段使用舊探針，實體機的頻寬可能重複計算，數值偏高",
+    "empty": "還沒有歷史資料",
+    "error": "暫時無法取得歷史資料",
+    "peak_24h": "24 小時峰值"
   }
 }

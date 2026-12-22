@@ -20,6 +20,10 @@ export interface ServerEnvConfig {
   KomariBaseUrl: string
   /** MyNodeQuery API base URL */
   MyNodeQueryBaseUrl: string
+  /** nezha-history base URL, history UI is hidden when empty */
+  HistoryBaseUrl: string
+  /** nezha-history API token */
+  HistoryToken: string
 }
 
 /**
@@ -139,6 +143,8 @@ export function getAllEnvConfig(): { server: ServerEnvConfig; client: ClientEnvC
       EnablePacketLossCalculation: parseBoolean(getServerEnv("EnablePacketLossCalculation")),
       KomariBaseUrl: getServerEnv("KomariBaseUrl") || "",
       MyNodeQueryBaseUrl: getServerEnv("MyNodeQueryBaseUrl") || "",
+      HistoryBaseUrl: getServerEnv("HistoryBaseUrl") || "",
+      HistoryToken: getServerEnv("HistoryToken") || "",
     },
     client: {
       NezhaFetchInterval: parseNumber(getClientEnv("NezhaFetchInterval"), 5000),

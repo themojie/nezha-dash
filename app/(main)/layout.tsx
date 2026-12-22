@@ -2,6 +2,7 @@ import type React from "react"
 import Footer from "@/app/(main)/footer"
 import Header from "@/app/(main)/header"
 import { CommandProvider } from "@/app/context/command-context"
+import { HistoryProvider } from "@/app/context/history-context"
 import { FilterProvider } from "@/app/context/network-filter-context"
 import { ServerDataProvider } from "@/app/context/server-data-context"
 import { StatusProvider } from "@/app/context/status-context"
@@ -9,6 +10,7 @@ import { auth } from "@/auth"
 import { DashCommand } from "@/components/DashCommand"
 import { SignIn } from "@/components/SignIn"
 import getEnv from "@/lib/env-entry"
+import { isHistoryEnabled } from "@/lib/history/server"
 
 type DashboardProps = {
   children: React.ReactNode
@@ -23,7 +25,7 @@ export default function MainLayout({ children }: DashboardProps) {
               <Header />
               <AuthProtected>
                 <ServerDataProvider>
-                  {children}
+                  <HistoryProvider enabled={isHistoryEnabled()}>{children}</HistoryProvider>
                   <DashCommand />
                 </ServerDataProvider>
               </AuthProtected>

@@ -16,6 +16,7 @@ import ShinyText from "@/components/ui/shiny-text"
 import type { ServerApi } from "@/lib/drivers/types"
 import getEnv from "@/lib/env-entry"
 import { cn } from "@/lib/utils"
+import GroupPeaks from "./GroupPeaks"
 
 const ServerGlobal = dynamic(() => import("./Global"), {
   ssr: false,
@@ -232,6 +233,7 @@ export default function ServerListClient() {
           />
         )}
       </section>
+      <GroupPeaks tag={tag === defaultTag ? undefined : tag} />
       {showMap && <ServerGlobal />}
       <ServerList servers={filteredServers} inline={inline} containerRef={containerRef} />
     </>

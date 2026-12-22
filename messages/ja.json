@@ -25,7 +25,11 @@
   "TabSwitch": {
     "Detail": "詳細",
     "Network": "ネットワーク",
-    "disabled_tooltip": "この機能は現在のモードでは利用できません"
+    "disabled_tooltip": "この機能は現在のモードでは利用できません",
+    "History": "履歴",
+    "24h": "24 時間",
+    "7d": "7 日",
+    "30d": "30 日"
   },
   "SignIn": {
     "SignInMessage": "パスワードを入力してください",
@@ -136,5 +140,24 @@
     "ToggleSystemMode": "システムモードに切り替え",
     "Home": "ホーム",
     "NetworkCharts": "ネットワークグラフ"
+  },
+  "History": {
+    "inbound": "受信帯域",
+    "outbound": "送信帯域",
+    "memory": "メモリ",
+    "connections": "接続数",
+    "in": "受信",
+    "out": "送信",
+    "avg": "平均",
+    "max": "最大",
+    "peak": "ピーク",
+    "traffic": "通信量",
+    "online": "稼働率",
+    "legend": "濃い線は平均、薄い線は最大",
+    "replaced": "機器交換",
+    "suspect": "旧エージェントでは物理サーバーの帯域が重複計上され、値が高めになる場合があります",
+    "empty": "履歴データはまだありません",
+    "error": "履歴データを取得できません",
+    "peak_24h": "24 時間ピーク"
   }
 }
